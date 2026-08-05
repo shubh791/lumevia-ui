@@ -1,0 +1,33 @@
+/* Lumevia Premium Tailwind Components
+   Add this file after Tailwind's base/components/utilities directives. */
+
+@layer components {
+  .premium-container {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .premium-eyebrow {
+    @apply mb-5 text-xs font-bold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300;
+  }
+
+  .premium-display {
+    @apply max-w-[13ch] text-5xl font-bold leading-[0.92] tracking-[-0.06em] text-stone-950 sm:text-7xl lg:text-8xl dark:text-stone-50;
+  }
+
+  .premium-button {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-950 shadow-sm transition hover:-translate-y-0.5 hover:border-stone-500 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400/30 disabled:pointer-events-none disabled:opacity-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-50;
+  }
+
+  .premium-button-primary {
+    @apply premium-button border-emerald-800 bg-emerald-800 text-white hover:border-emerald-950 hover:bg-emerald-950 dark:border-emerald-300 dark:bg-emerald-300 dark:text-emerald-950;
+  }
+
+  .premium-card {
+    @apply rounded-2xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .premium-button { @apply transform-none transition-none; }
+}
+

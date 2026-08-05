@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lumevia UI — a dependency-free premium component system for Vanilla HTML, CSS and JavaScript.">
+  <title>Lumevia UI — Vanilla component library</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23151714'/%3E%3Cpath d='m9 9 7 15L23 9h-4.5L16 16l-2.5-7Z' fill='%23fff'/%3E%3C/svg%3E">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('lumevia-theme')||'linen'}catch(e){}</script>
+  <link rel="stylesheet" href="./styles/lumevia.css">
+  <style>
+    @layer demo {
+      .demo-header { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid color-mix(in srgb, var(--vl-border) 82%, transparent); background: color-mix(in srgb, var(--vl-canvas) 88%, transparent); backdrop-filter: blur(16px); }
+      .demo-nav { display: flex; min-height: 4.5rem; align-items: center; justify-content: space-between; gap: var(--vl-space-5); }
+      .demo-brand { display: inline-flex; align-items: center; gap: var(--vl-space-3); font-weight: 800; letter-spacing: -0.03em; text-decoration: none; }
+      .demo-mark { display: grid; width: 2rem; aspect-ratio: 1; place-items: center; border-radius: 0.6rem; background: var(--vl-ink); color: var(--vl-canvas); }
+      .demo-links { display: flex; gap: var(--vl-space-6); }
+      .demo-links a { color: var(--vl-ink-muted); font-size: 0.875rem; font-weight: 650; text-decoration: none; }
+      .demo-links a:hover { color: var(--vl-ink); }
+      .demo-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr); gap: clamp(3rem, 8vw, 8rem); align-items: end; padding-block: clamp(5rem, 11vw, 9rem) clamp(4rem, 8vw, 7rem); }
+      .demo-kicker { margin: 0 0 var(--vl-space-5); color: var(--vl-accent); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+      .demo-title { max-width: 13ch; margin: 0; font-size: clamp(3.2rem, 8vw, 7.7rem); font-weight: 740; letter-spacing: -0.07em; line-height: 0.88; }
+      .demo-lede { max-width: 34rem; margin: var(--vl-space-8) 0 0; color: var(--vl-ink-muted); font-size: clamp(1.05rem, 2vw, 1.3rem); }
+      .demo-manifesto { border-top: 1px solid var(--vl-border-strong); padding-top: var(--vl-space-5); }
+      .demo-manifesto strong { display: block; margin-bottom: var(--vl-space-4); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+      .demo-manifesto p { margin: 0; color: var(--vl-ink-muted); }
+      .demo-stat { display: grid; grid-template-columns: auto 1fr; gap: var(--vl-space-4); align-items: center; margin-top: var(--vl-space-8); }
+      .demo-stat__value { font-family: var(--vl-font-mono); font-size: 2rem; }
+      .demo-stat__label { color: var(--vl-ink-muted); font-size: 0.8rem; }
+      .demo-section { padding-block: clamp(4.5rem, 9vw, 8rem); border-top: 1px solid var(--vl-border); }
+      .demo-section-head { display: grid; grid-template-columns: minmax(14rem, .6fr) minmax(18rem, 1fr); gap: var(--vl-space-10); align-items: start; margin-bottom: var(--vl-space-12); }
+      .demo-index { color: var(--vl-ink-faint); font-family: var(--vl-font-mono); font-size: 0.75rem; }
+      .demo-section h2 { max-width: 15ch; margin: var(--vl-space-3) 0 0; font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -0.055em; line-height: 0.98; }
+      .demo-section-intro { max-width: 38rem; margin: 1.8rem 0 0; color: var(--vl-ink-muted); }
+      .demo-stage { border: 1px solid var(--vl-border); border-radius: 1.75rem; background: var(--vl-surface); padding: clamp(1.25rem, 4vw, 3rem); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3); }
+      .demo-stage--split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
+      .demo-code { margin: 0; overflow-x: auto; border-radius: var(--vl-radius-md); background: #171a17; padding: var(--vl-space-5); color: #dbe5dc; font: 0.8rem/1.7 var(--vl-font-mono); }
+      .demo-swatch { min-height: 12rem; background: linear-gradient(145deg, var(--vl-accent-soft), var(--vl-surface-subtle)); }
+      .demo-card-visual { display: grid; min-height: 10rem; place-items: center; border-bottom: 1px solid var(--vl-border); background: var(--vl-surface-subtle); }
+      .demo-orbit { position: relative; width: 6rem; aspect-ratio: 1; border: 1px solid var(--vl-border-strong); border-radius: 50%; }
+      .demo-orbit::before { position: absolute; inset: 1.2rem; border-radius: 50%; background: var(--vl-accent); content: ""; }
+      .demo-orbit::after { position: absolute; top: -.25rem; left: 50%; width: .5rem; aspect-ratio: 1; border-radius: 50%; background: var(--vl-ink); content: ""; transform: translateX(-50%); }
+      .demo-footer { padding-block: var(--vl-space-10); border-top: 1px solid var(--vl-border); color: var(--vl-ink-muted); font-size: 0.875rem; }
+      @media (max-width: 48rem) {
+        .demo-links { display: none; }
+        .demo-hero, .demo-section-head, .demo-stage--split { grid-template-columns: 1fr; }
+        .demo-hero { align-items: start; }
+        .demo-title { font-size: clamp(3.5rem, 18vw, 5.5rem); }
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="demo-header">
+    <nav class="vl-container demo-nav" aria-label="Primary navigation">
+      <a class="demo-brand" href="#top"><span class="demo-mark" aria-hidden="true">L</span> Lumevia UI</a>
+      <div class="demo-links">
+        <a href="#foundations">Foundations</a><a href="#components">Components</a><a href="#interactions">Interactions</a><a href="./starter.html">Premium sections</a>
+      </div>
+      <button class="vl-button vl-button--quiet vl-button--icon" type="button" data-vl-theme-toggle aria-label="Change color theme" aria-pressed="false">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42M7.06 16.94l-1.42 1.42M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="vl-container demo-hero">
+      <div>
+        <p class="demo-kicker">Vanilla, by design</p>
+        <h1 class="demo-title">Build less. Ship better.</h1>
+        <p class="demo-lede">A precise, accessible component foundation for developers who want premium interfaces without adopting a framework.</p>
+        <div class="vl-cluster" style="margin-top:2rem">
+          <a class="vl-button vl-button--primary" href="#components">Explore components</a>
+          <a class="vl-button vl-button--quiet" href="./README.md">Read the guide →</a>
+        </div>
+      </div>
+      <aside class="demo-manifesto">
+        <strong>The contract</strong>
+        <p>Semantic HTML. Calm visual hierarchy. Clear states. Small APIs. Every component is useful before JavaScript loads.</p>
+        <div class="demo-stat"><span class="demo-stat__value">0kb</span><span class="demo-stat__label">third-party<br>dependencies</span></div>
+      </aside>
+    </section>
+
+    <section class="demo-section" id="foundations">
+      <div class="vl-container">
+        <div class="demo-section-head">
+          <div><span class="demo-index">01 / FOUNDATIONS</span><h2>One system, every surface.</h2></div>
+          <p class="demo-section-intro">Semantic tokens separate product decisions from component internals. Change a handful of values and the entire library adapts—light mode, dark mode, focus rings, shadows, and all.</p>
+        </div>
+        <div class="demo-stage demo-stage--split">
+          <div class="vl-stack" style="--vl-stack-gap:1.5rem">
+            <div><p class="vl-card__eyebrow">Actions</p><div class="vl-cluster"><button class="vl-button vl-button--primary">Publish update</button><button class="vl-button">Save draft</button><button class="vl-button vl-button--quiet">Cancel</button></div></div>
+            <div><p class="vl-card__eyebrow">System states</p><div class="vl-cluster"><span class="vl-badge vl-badge--success">Operational</span><span class="vl-badge vl-badge--warning">Needs review</span><span class="vl-badge">Draft</span></div></div>
+          </div>
+          <pre class="demo-code"><code>:root {
+  --vl-canvas: #f5f4f0;
+  --vl-surface: #ffffff;
+  --vl-ink: #151714;
+  --vl-accent: #176b4b;
+  --vl-radius-md: .875rem;
+  --vl-duration: 220ms;
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" id="components">
+      <div class="vl-container">
+        <div class="demo-section-head">
+          <div><span class="demo-index">02 / COMPONENTS</span><h2>Quietly confident building blocks.</h2></div>
+          <p class="demo-section-intro">Components are intentionally neutral enough for daily work and opinionated enough to feel finished. Their states and variants use the same compact vocabulary.</p>
+        </div>
+        <div class="vl-grid">
+          <article class="vl-card">
+            <div class="demo-card-visual"><div class="demo-orbit" aria-hidden="true"></div></div>
+            <div class="vl-card__body"><p class="vl-card__eyebrow">Workspace</p><h3 class="vl-card__title">Design review</h3><p class="vl-card__copy">A focused surface with structured content and actions.</p></div>
+            <footer class="vl-card__footer"><span class="vl-badge vl-badge--success">Ready</span><button class="vl-button vl-button--sm">Open</button></footer>
+          </article>
+          <form class="vl-card" onsubmit="event.preventDefault()">
+            <div class="vl-card__body vl-stack">
+              <div><p class="vl-card__eyebrow">Form pattern</p><h3 class="vl-card__title">Invite a teammate</h3></div>
+              <div class="vl-field"><label class="vl-label" for="email">Work email</label><input class="vl-input" id="email" type="email" autocomplete="email" placeholder="name@company.com" aria-describedby="email-help"><p class="vl-field__message" id="email-help">They will receive a secure invitation.</p></div>
+              <div class="vl-field"><label class="vl-label" for="role">Role</label><select class="vl-input" id="role"><option>Editor</option><option>Viewer</option><option>Administrator</option></select></div>
+            </div>
+            <footer class="vl-card__footer"><span class="vl-muted">1 seat available</span><button class="vl-button vl-button--primary vl-button--sm">Send invite</button></footer>
+          </form>
+          <article class="vl-card">
+            <div class="vl-card__body vl-stack" style="--vl-stack-gap:1.25rem">
+              <div class="vl-cluster" style="justify-content:space-between"><div><p class="vl-card__eyebrow">Menu pattern</p><h3 class="vl-card__title">Project actions</h3></div>
+                <div class="vl-dropdown" data-vl-dropdown>
+                  <button class="vl-button vl-button--icon" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Open project actions">•••</button>
+                  <div class="vl-dropdown__menu" role="menu" hidden><button class="vl-dropdown__item" role="menuitem">Duplicate</button><button class="vl-dropdown__item" role="menuitem">Move to folder</button><button class="vl-dropdown__item vl-dropdown__item--danger" role="menuitem">Archive project</button></div>
+                </div>
+              </div>
+              <div class="demo-swatch" aria-label="Abstract green surface preview"></div>
+              <p class="vl-card__copy">Arrow keys, Home, End, and Escape are supported.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" id="interactions">
+      <div class="vl-container">
+        <div class="demo-section-head">
+          <div><span class="demo-index">03 / INTERACTIONS</span><h2>Behavior with good manners.</h2></div>
+          <p class="demo-section-intro">Keyboard navigation, focus restoration, native dialog behavior, and synchronized ARIA states are built into the JavaScript layer.</p>
+        </div>
+        <div class="demo-stage demo-stage--split">
+          <div>
+            <div class="vl-tabs" data-vl-tabs>
+              <div class="vl-tabs__list" role="tablist" aria-label="Project details">
+                <button class="vl-tabs__tab" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview">Overview</button>
+                <button class="vl-tabs__tab" id="tab-activity" role="tab" aria-selected="false" aria-controls="panel-activity" tabindex="-1">Activity</button>
+                <button class="vl-tabs__tab" id="tab-access" role="tab" aria-selected="false" aria-controls="panel-access" tabindex="-1">Access</button>
+              </div>
+              <div class="vl-tabs__panel" id="panel-overview" role="tabpanel" tabindex="0" aria-labelledby="tab-overview"><strong>Ready for review</strong><p class="vl-muted">All required content has been added to this workspace.</p></div>
+              <div class="vl-tabs__panel" id="panel-activity" role="tabpanel" tabindex="0" aria-labelledby="tab-activity" hidden><strong>12 updates today</strong><p class="vl-muted">Changes are grouped into a calm, readable timeline.</p></div>
+              <div class="vl-tabs__panel" id="panel-access" role="tabpanel" tabindex="0" aria-labelledby="tab-access" hidden><strong>Private workspace</strong><p class="vl-muted">Only seven invited teammates can access this project.</p></div>
+            </div>
+            <div class="vl-cluster" style="margin-top:1.5rem"><button class="vl-button vl-button--primary" data-vl-dialog-open="#confirm-dialog">Open dialog</button><button class="vl-button" id="toast-demo">Show toast</button></div>
+          </div>
+          <div class="vl-accordion" data-vl-accordion="single">
+            <div class="vl-accordion__item"><h3 class="vl-m-0"><button class="vl-accordion__trigger" aria-expanded="true" aria-controls="answer-1">Can I use components separately?<span class="vl-accordion__icon" aria-hidden="true">+</span></button></h3><div class="vl-accordion__panel" id="answer-1"><p>Yes. Copy only the CSS contract and JavaScript initializer you need, or use the complete small library.</p></div></div>
+            <div class="vl-accordion__item"><h3 class="vl-m-0"><button class="vl-accordion__trigger" aria-expanded="false" aria-controls="answer-2">Does dark mode need JavaScript?<span class="vl-accordion__icon" aria-hidden="true">+</span></button></h3><div class="vl-accordion__panel" id="answer-2" hidden><p>The toggle uses JavaScript, but the theme itself is entirely token-based CSS.</p></div></div>
+            <div class="vl-accordion__item"><h3 class="vl-m-0"><button class="vl-accordion__trigger" aria-expanded="false" aria-controls="answer-3">Can I change the brand color?<span class="vl-accordion__icon" aria-hidden="true">+</span></button></h3><div class="vl-accordion__panel" id="answer-3" hidden><p>Override the semantic accent tokens once; buttons, tabs, badges, focus details, and supporting surfaces will follow.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="vl-dialog" id="confirm-dialog" aria-labelledby="dialog-title">
+    <header class="vl-dialog__header"><div><p class="vl-card__eyebrow">Confirmation</p><h2 class="vl-dialog__title" id="dialog-title">Publish this update?</h2></div><button class="vl-button vl-button--quiet vl-button--icon" data-vl-dialog-close aria-label="Close dialog">×</button></header>
+    <div class="vl-dialog__body"><p class="vl-m-0">Everyone with workspace access will be able to see the new content immediately.</p></div>
+    <footer class="vl-dialog__footer"><button class="vl-button" data-vl-dialog-close>Keep editing</button><button class="vl-button vl-button--primary" value="publish" data-vl-dialog-close>Publish update</button></footer>
+  </dialog>
+  <div class="vl-toast-region" aria-live="polite" aria-label="Notifications"></div>
+
+  <footer class="demo-footer"><div class="vl-container vl-cluster" style="justify-content:space-between"><span>Lumevia UI · built with the platform</span><span>HTML · CSS · JavaScript</span></div></footer>
+
+  <script type="module">
+    import { initLumevia, toast } from './scripts/lumevia.js';
+    initLumevia();
+    document.querySelector('#toast-demo').addEventListener('click', () => toast('Your changes are safely stored.', { title: 'Draft saved', tone: 'success' }));
+    document.querySelector('#confirm-dialog').addEventListener('close', (event) => {
+      if (event.target.returnValue === 'publish') toast('The update is now visible to your team.', { title: 'Published', tone: 'success' });
+    });
+  </script>
+</body>
+</html>

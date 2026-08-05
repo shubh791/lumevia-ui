@@ -1,0 +1,62 @@
+{
+  "name": "lumevia-ui",
+  "version": "0.1.0",
+  "description": "Premium, accessible UI components and complete website sections for HTML, CSS, Vanilla JavaScript, with optional Tailwind sources.",
+  "type": "module",
+  "main": "./scripts/lumevia.js",
+  "module": "./scripts/lumevia.js",
+  "style": "./styles/lumevia.css",
+  "exports": {
+    ".": {
+      "import": "./scripts/lumevia.js",
+      "default": "./scripts/lumevia.js"
+    },
+    "./styles": "./styles/lumevia.css",
+    "./tailwind-premium": "./tailwind/premium.css",
+    "./tailwind-premium-snippets": "./tailwind/premium-components.html"
+  },
+  "files": [
+    "styles",
+    "scripts",
+    "tailwind",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "keywords": [
+    "vanilla-js",
+    "css",
+    "component-library",
+    "design-system",
+    "accessible",
+    "tailwindcss",
+    "website-sections",
+    "ui-kit"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "tailwindcss": ">=3.4.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": {
+    "name": "Shubham Panghal",
+    "url": "https://github.com/shubh791"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shubh791/lumevia-ui.git"
+  },
+  "homepage": "https://github.com/shubh791/lumevia-ui#readme",
+  "bugs": {
+    "url": "https://github.com/shubh791/lumevia-ui/issues"
+  }
+}
